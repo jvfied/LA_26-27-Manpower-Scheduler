@@ -89,8 +89,9 @@ details summary{cursor:pointer;font:600 13px Inter,sans-serif;color:var(--mute);
 .lab{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 2px;font-size:13.5px}
 .lab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .trk{position:relative;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px calc(100% / var(--h)))}
-.ax{border-bottom:0}.ax .trk{height:22px;background:none}
-.ax span{position:absolute;top:2px;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ax{border-bottom:0}.ax .trk{height:var(--rh,39px);background:none}.ax .lab small{font-size:11px;line-height:1.2;padding-top:calc(var(--rh,39px) - 22px)}
+.trk.ruler{cursor:copy;border-radius:6px}.trk.ruler:hover{background:var(--hover)}
+.ax span{position:absolute;top:calc(var(--rh,39px) - 19px);transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ax span:first-child{transform:none}.ax span:last-child{transform:translateX(-100%)}
 .dh{background:var(--panel);border-radius:8px;margin-top:10px;border-bottom:0}
 .dh .lab{padding-left:8px}.dh .lab b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dh .lab small{color:var(--mute);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -212,6 +213,51 @@ input[type=color]{padding:3px;height:40px}
 #tin{font:600 22px/1.1 'Space Grotesk',system-ui,sans-serif;min-height:36px;padding:3px 7px;margin-left:-8px;width:min(560px,60vw);border-color:var(--acc)}
 .apill{display:inline-flex;align-items:center;gap:7px}
 body.noal .main{grid-template-columns:276px minmax(0,1fr)}
+/* v1.7 partial coverage + breaks */
+.bar.sgd{background:var(--card)}
+.sg{position:absolute;top:0;bottom:0;pointer-events:none}.sg+.sg{box-shadow:inset 1px 0 0 rgba(255,255,255,.16)}
+.sg-ok{background:var(--ok-bg)}.sg-warn{background:var(--warn-bg)}.sg-over{background:var(--over-bg)}
+.sg-bad{background:repeating-linear-gradient(135deg,var(--bad-bg) 0 6px,var(--card) 6px 12px)}
+.sg-pb{background:repeating-linear-gradient(135deg,#1f1f24 0 5px,#111114 5px 10px)}
+.bar>b,.bar>span,.bar>em{position:relative;z-index:1}
+.pw{font-size:10.5px;color:var(--mute);font-weight:500;margin-left:3px;font-variant-numeric:tabular-nums}
+.ob{position:absolute;bottom:1px;height:10px;border-radius:3px;z-index:1;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-linear-gradient(135deg,#a1a1aa 0 3px,#52525b 3px 6px)}
+.ob u{text-decoration:none;font:700 7.5px/1 Inter,sans-serif;color:#000;background:#e4e4e7;padding:1px 3px;border-radius:2px;white-space:nowrap}
+.tl{position:relative}
+.pbs{position:absolute;top:0;bottom:0;left:190px;right:0;pointer-events:none;z-index:2}
+.pband{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px);border-left:1px dashed #3f3f46;border-right:1px dashed #3f3f46}
+.pband span{position:absolute;top:calc(var(--rh,39px) + 2px);left:4px;font:600 11px Inter,sans-serif;color:var(--ink);background:#18181b;border:1px solid #3f3f46;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.it.asg{display:block}.ar{display:flex;align-items:center;gap:6px}.ar>div{flex:1 1 auto;min-width:0}.ar>button{flex:none}
+.aed{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);display:grid;gap:8px}
+.aed .pre{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.aed .lbl{width:100%;margin:0}
+.aed .tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}.aed .tr span{display:none}
+.aed .tr input{min-height:36px;padding:4px 6px;font-size:13.5px}.aed .tr .btn{grid-column:1/-1}
+.s-pb{border-color:#3f3f46;background:#18181b}.s-pb i{background:#52525b}
+.brc{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;background:var(--input);border:1px solid var(--line);border-radius:999px;padding:2px 3px 2px 9px;font-variant-numeric:tabular-nums}.brc .mini{min-height:22px;min-width:22px;border-radius:999px;padding:0 6px}
+.mini.on{border-color:var(--acc);color:var(--acc)}
+.oktxt{color:var(--ok)!important}.it.part{opacity:1}
+.note.warnbox{border-color:var(--warn);color:var(--warn);background:var(--warn-bg)}
+.pbr{display:grid;grid-template-columns:150px minmax(0,1fr) 112px 112px 40px;gap:6px;margin-bottom:6px;align-items:center}
+@media (max-width:600px){.pbr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}.pbr .bnm{grid-column:1/3}.pbr .bst{grid-column:1}.pbr .ben{grid-column:2}.pbr>.mini{grid-column:3;grid-row:1}}
+/* v1.8 crew bars + markers */
+.bar.hd{height:24px;font-size:12px;padding:0 9px}
+.row.rr .lab{align-items:flex-start;padding-top:7px}
+.cbar{position:absolute;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:6px;border:1px solid color-mix(in srgb,var(--dc) 70%,transparent);background:color-mix(in srgb,var(--dc) 22%,#0c0c0f);color:var(--ink);font-size:12px;white-space:nowrap;overflow:hidden;cursor:grab;z-index:1}
+.cbar:hover{background:color-mix(in srgb,var(--dc) 32%,#0c0c0f)}
+.cbar .cn{overflow:hidden;text-overflow:ellipsis;font-weight:600;min-width:2.5em;flex:0 1 auto;position:relative;z-index:1}
+.cbar .rb,.cbar .pw,.cbar em{position:relative;z-index:1;flex:none}.cbar .pw{flex:0 100 auto;min-width:0;overflow:hidden;text-overflow:clip;margin-left:auto;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.cbar em{font-style:normal;font-size:10px;font-weight:700;color:#fff;background:var(--bad);border-radius:4px;padding:1px 5px}
+.cbar.cf{border-color:var(--bad);box-shadow:inset 3px 0 0 var(--bad)}
+.cbar.on{outline:2px solid var(--acc);outline-offset:1px;z-index:3}
+.cbar.dragging{cursor:grabbing;z-index:5;box-shadow:0 8px 22px rgba(0,0,0,.7);outline:2px solid var(--acc)}
+.cbar:hover .hl,.cbar:hover .hr{background:color-mix(in srgb,var(--ink) 25%,transparent)}
+.cbar .ob{bottom:1px;height:8px}
+.seat2{position:absolute;border:1px dashed color-mix(in srgb,var(--bad) 60%,transparent);border-radius:6px;color:var(--bad);font-size:11.5px;display:flex;align-items:center;padding:0 10px;pointer-events:none;opacity:.85}
+.mks{position:absolute;top:0;bottom:0;left:190px;right:0;pointer-events:none;z-index:4}
+.mk{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--mc);pointer-events:none}
+.mkf{position:absolute;top:1px;left:-1px;pointer-events:auto;display:inline-flex;align-items:center;gap:4px;font:600 10.5px/1.5 Inter,sans-serif;color:#000;background:var(--mc);padding:0 7px 0 6px;border:0;border-radius:0 4px 4px 0;white-space:nowrap;cursor:pointer;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.mkf b{font-weight:700;opacity:.75;font-variant-numeric:tabular-nums}.mkf.rt{left:auto;right:1px;border-radius:4px 0 0 4px}
+.mkf:hover{filter:brightness(1.12)}.mkf:focus-visible{outline:2px solid var(--ink)}
 @media (max-width:1180px){.main{grid-template-columns:262px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#alerts{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);max-height:34vh}}
 @media (max-width:760px){.tl.fit{min-width:640px}body.noal .main{display:flex}body{display:block;overflow:auto;height:auto}.main{display:flex;flex-direction:column}.side,.canvas{overflow:visible}#tl{order:1}#alerts{order:2;max-height:none}#pool{order:3;border-right:0;border-top:1px solid var(--line)}.fm{grid-template-columns:1fr}.ur{grid-template-columns:1fr 1fr}.foot{position:sticky;bottom:0;background:var(--bg)}h1{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
@@ -269,15 +315,15 @@ const fmtH=h=>(Math.round(h*10)/10)+'h';
 const fmtDate=d=>{if(!d)return'';const x=new Date(d+'T00:00');return isNaN(x)?'':x.toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'})};
 const NILS=/^(nil|none|na|n\/a|-|no)$/i;
 let S,F='all',SEL=null,AF='all',U=[],dl=null,MH={},I={},AL=[],CF=new Set(),tT;
-const APP_VERSION='1.6.0',VER=`<span class="ver" title="Crew Coverage Planner ${APP_VERSION}">v${APP_VERSION.split('.').slice(0,2).join('.')} · Version ${APP_VERSION}</span>`;
+const APP_VERSION='1.8.0',VER=`<span class="ver" title="Crew Coverage Planner ${APP_VERSION}">v${APP_VERSION.split('.').slice(0,2).join('.')} · Version ${APP_VERSION}</span>`;
 const PKEY='crewcov.prefs',SW=[['Electric Blue','#3D7EFF'],['Emerald','#10B981'],['Violet','#8B5CF6'],['Amber','#F59E0B'],['Rose','#F43F5E'],['Cyan','#06B6D4']];
-let P={accent:'#3D7EFF',snap:15,instant:false},PD=null,SUP=false,Z=null,AO=true,CLIP=null,dirty=false,sT;
+let P={accent:'#3D7EFF',snap:15,instant:false,layout:'stacked'},PD=null,SUP=false,Z=null,AO=true,CLIP=null,dirty=false,sT,EXP=null,CSEL=null;
 try{Object.assign(P,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
 const acc=()=>/^#[0-9a-f]{6}$/i.test(P.accent||'')?P.accent:'#3D7EFF';
 function savePrefs(){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
 function applyPrefs(){const h=acc(),n=parseInt(h.slice(1),16),ch=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}),L=.2126*ch[0]+.7152*ch[1]+.0722*ch[2],r=document.documentElement.style;r.setProperty('--acc',h);r.setProperty('--on-acc',L>.4?'#000000':'#ffffff')}
 const autoShort=n=>{const k=norm(n);if(k==='ics'||k==='ic')return 'IC';if(k==='soundeffects'||k==='sfx')return 'SFX';return String(n||'').split(/[\/&,]/)[0].trim().split(/\s+/)[0].slice(0,10)};
-function migrate(o){o.depts=o.depts||[];o.depts.forEach(d=>{if(!d.short)d.short=autoShort(d.name)});o.crew=o.crew||[];o.crew.forEach(c=>{delete c.diet;delete c.group;c.depts=Array.isArray(c.depts)?c.depts:[];c.unavail=c.unavail||[];if(c.primary===undefined)c.primary=c.depts[0]||'';if(c.primary&&!c.depts.includes(c.primary))c.depts.unshift(c.primary)});o.slots=o.slots||[];o.asg=o.asg||[];return o}
+function migrate(o){o.depts=o.depts||[];o.depts.forEach(d=>{if(!d.short)d.short=autoShort(d.name)});o.crew=o.crew||[];o.crew.forEach(c=>{delete c.diet;delete c.group;c.depts=Array.isArray(c.depts)?c.depts:[];c.unavail=c.unavail||[];if(c.primary===undefined)c.primary=c.depts[0]||'';if(c.primary&&!c.depts.includes(c.primary))c.depts.unshift(c.primary)});o.slots=o.slots||[];o.asg=o.asg||[];o.breaks=Array.isArray(o.breaks)?o.breaks:[];o.markers=Array.isArray(o.markers)?o.markers:[];return o}
 const dsh=id=>{const d=I.dept[id];return d?(d.short||autoShort(d.name)):''};
 function rolesOf(c){const p=I.dept[c.primary]?c.primary:null;return [...new Set([p,...(c.depts||[])].filter(id=>id&&I.dept[id]))]}
 function badge(c,deptId){const r=rolesOf(c);if(r.length<2)return '';const p=r[0],cov=!!deptId&&deptId!==p&&r.includes(deptId);
@@ -335,26 +381,53 @@ function undo(){if(!U.length)return;S=JSON.parse(U.pop());save();render();toast(
 function idx(){
   I.day=Object.fromEntries(S.days.map(d=>[d.id,d]));I.dord=Object.fromEntries(S.days.map((d,i)=>[d.id,i]));
   I.dept=Object.fromEntries(S.depts.map(d=>[d.id,d]));I.slot=Object.fromEntries(S.slots.map(s=>[s.id,s]));
-  I.crew=Object.fromEntries(S.crew.map(c=>[c.id,c]));I.A={};I.B={};
+  I.crew=Object.fromEntries(S.crew.map(c=>[c.id,c]));I.A={};I.AS={};I.B={};I.C={};
+  S.breaks=(S.breaks||[]).filter(b=>I.day[b.dayId]);S.markers=(S.markers||[]).filter(m=>I.day[m.dayId]&&m.time);
   S.asg=S.asg.filter(a=>I.slot[a.slotId]&&I.crew[a.crewId]);
-  S.asg.forEach(a=>{(I.A[a.slotId]??=[]).push(a.crewId);(I.B[a.crewId]??=[]).push(I.slot[a.slotId])});
+  S.asg.forEach(a=>{const s=I.slot[a.slotId],[st,en]=aw(a,s);(I.A[a.slotId]??=[]).push(a.crewId);(I.AS[a.slotId]??=[]).push(a);
+    (I.B[a.crewId]??=[]).push({id:s.id,dayId:s.dayId,deptId:s.deptId,role:s.role,start:hm(st),end:hmE(en),st,en,a,s,brk:abrk(a,s,st,en)})});
 }
+const slotEnd=s=>Math.min(1440,tm(s.end)),hmE=m=>m>=1440?'23:59':hm(m),hmS=m=>m%60?hm(m):String(Math.floor(m/60)).padStart(2,'0');
+/* an assignment's own window inside its slot; missing start/end = the slot's edge (older rosters keep working) */
+function aw(a,s){const s0=tm(s.start),s1=slotEnd(s),has=v=>v!=null&&v!=='';let x=has(a.start)?Math.min(Math.max(tm(a.start),s0),s1):s0,y=has(a.end)?Math.min(Math.max(tm(a.end),s0),s1):s1;if(y-x<5){x=s0;y=s1}return[x,y]}
+function abrk(a,s,x,y){if(x==null)[x,y]=aw(a,s);return (a.breaks||[]).map(b=>[Math.max(tm(b.start),x),Math.min(tm(b.end),y)]).filter(b=>b[1]-b[0]>=5).sort((p,q)=>p[0]-q[0])}
+const pbOf=dayId=>(S.breaks||[]).filter(b=>b.dayId===dayId&&b.start&&b.end).map(b=>({...b,a:tm(b.start),b2:tm(b.end)}));
+function covOf(s){if(I.C[s.id])return I.C[s.id];
+  const s0=tm(s.start),s1=slotEnd(s),as=(I.AS[s.id]||[]).map(a=>{const [x,y]=aw(a,s);return{x,y,br:abrk(a,s,x,y)}}),pb=pbOf(s.dayId).filter(b=>b.b2>s0&&b.a<s1);
+  const E=new Set([s0,s1]);as.forEach(o=>{E.add(o.x);E.add(o.y);o.br.forEach(b=>{E.add(b[0]);E.add(b[1])})});pb.forEach(b=>{E.add(Math.max(s0,b.a));E.add(Math.min(s1,b.b2))});
+  const pts=[...E].filter(t=>t>=s0&&t<=s1).sort((p,q)=>p-q),segs=[];
+  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];if(b<=a)continue;const m=(a+b)/2,isPB=pb.some(q=>q.a<=m&&q.b2>=m);
+    segs.push({a,b,act:as.filter(o=>o.x<=m&&o.y>=m&&!o.br.some(r=>r[0]<=m&&r[1]>=m)).length,req:isPB?0:s.req,pb:isPB})}
+  const rq=segs.filter(g=>g.req>0),min=rq.length?Math.min(...rq.map(g=>g.act)):s.req,max=segs.length?Math.max(...segs.map(g=>g.act)):0,under=[];
+  rq.forEach(g=>{if(g.act<g.req){const l=under[under.length-1];if(l&&l[1]===g.a&&l[2]===g.act)l[1]=g.b;else under.push([g.a,g.b,g.act])}});
+  return I.C[s.id]={segs,min,max,under,hasReq:rq.length>0,n:as.length}}
 const isIC=id=>!!I.dept[id]?.ic;
-const hours=c=>(I.B[c.id]||[]).reduce((t,s)=>t+(tm(s.end)-tm(s.start))/60,0);
-function why(c,s){
-  for(const u of c.unavail||[])if(u.dayId===s.dayId&&ov(tm(u.start),tm(u.end),tm(s.start),tm(s.end)))return `Unavailable ${u.start}–${u.end}${u.note?' · '+u.note:''}`;
-  for(const o of I.B[c.id]||[])if(o.id!==s.id&&o.dayId===s.dayId&&isIC(o.deptId)===isIC(s.deptId)&&ov(tm(o.start),tm(o.end),tm(s.start),tm(s.end)))return `Booked: ${o.role} ${o.start}–${o.end}`;
+const hours=c=>(I.B[c.id]||[]).reduce((t,e)=>t+(e.en-e.st-e.brk.reduce((u,b)=>u+b[1]-b[0],0))/60,0);
+function why(c,s,w){const [x,y]=w||[tm(s.start),slotEnd(s)];
+  for(const u of c.unavail||[])if(u.dayId===s.dayId&&ov(tm(u.start),tm(u.end),x,y))return `Unavailable ${u.start}–${u.end}${u.note?' · '+u.note:''}`;
+  for(const o of I.B[c.id]||[])if(o.id!==s.id&&o.dayId===s.dayId&&isIC(o.deptId)===isIC(s.deptId)&&ov(o.st,o.en,x,y))return `Booked: ${o.role} ${o.start}–${o.end}`;
   return null;
 }
-const statusOf=s=>{const n=(I.A[s.id]||[]).length;return n===0?'bad':n<s.req?'warn':n>s.req?'over':'ok'};
-function dayCov(id){let r=0,f=0,g=0;for(const s of S.slots)if(s.dayId===id){const n=(I.A[s.id]||[]).length;r+=s.req;f+=Math.min(n,s.req);if(n<s.req)g++}return{r,f,g,p:r?Math.round(f/r*100):100}}
+/* longest stretch of the slot this person is actually free for (at least 30 min) */
+function freeWin(c,s){const s0=tm(s.start),s1=slotEnd(s),busy=[];
+  for(const u of c.unavail||[])if(u.dayId===s.dayId)busy.push([tm(u.start),tm(u.end)]);
+  for(const o of I.B[c.id]||[])if(o.id!==s.id&&o.dayId===s.dayId&&isIC(o.deptId)===isIC(s.deptId))busy.push([o.st,o.en]);
+  busy.sort((p,q)=>p[0]-q[0]);let cur=s0,best=null;const take=(a,b)=>{if(b-a>=30&&(!best||b-a>best[1]-best[0]))best=[a,b]};
+  for(const [a,b] of busy){if(b<=cur)continue;if(a>=s1)break;take(cur,Math.min(a,s1));cur=Math.max(cur,b)}take(cur,s1);
+  return best&&!(best[0]===s0&&best[1]===s1)?best:null}
+const statusOf=s=>{const c=covOf(s);if(!c.hasReq)return 'ok';if(c.min===0)return 'bad';if(c.min<s.req)return 'warn';if(c.max>s.req)return 'over';return 'ok'};
+const covCnt=s=>{const c=covOf(s);return c.hasReq?c.min:c.n};
+function dayCov(id){let r=0,f=0,g=0;for(const s of S.slots)if(s.dayId===id){const c=covOf(s);if(!c.hasReq)continue;r+=s.req;f+=Math.min(c.min,s.req);if(c.min<s.req)g++}return{r,f,g,p:r?Math.round(f/r*100):100}}
 
 function alerts(){
   const L=[];CF=new Set();
-  for(const s of S.slots){const n=(I.A[s.id]||[]).length,dp=I.dept[s.deptId]?.name||'',b={dayId:s.dayId,slotId:s.id,t:tm(s.start)};
+  for(const s of S.slots){const cv=covOf(s),n=cv.n,dp=I.dept[s.deptId]?.name||'',b={dayId:s.dayId,slotId:s.id,t:tm(s.start)};
+    if(!cv.hasReq)continue;
+    const win=cv.under.map(([x,y,k])=>`${hm(x)}–${hmE(y)} (${k}/${s.req})`).join(', ');
     if(n===0)L.push({...b,sev:0,title:`Unfilled: ${s.role}`,detail:`${dp} · ${s.start}–${s.end} · needs ${s.req}`});
-    else if(n<s.req)L.push({...b,sev:1,title:`Short ${s.req-n}: ${s.role}`,detail:`${dp} · ${s.start}–${s.end} · ${n}/${s.req} assigned`});
-    else if(n>s.req)L.push({...b,sev:2,title:`Overstaffed: ${s.role}`,detail:`${dp} · ${n}/${s.req} assigned`});
+    else if(cv.min===0)L.push({...b,sev:0,title:`Coverage gap: ${s.role}`,detail:`${dp} · ${win}`});
+    else if(cv.min<s.req)L.push({...b,sev:1,title:`Short ${s.req-cv.min}: ${s.role}`,detail:`${dp} · ${win}`});
+    else if(cv.max>s.req)L.push({...b,sev:2,title:`Overstaffed: ${s.role}`,detail:`${dp} · up to ${cv.max}/${s.req} on at once`});
   }
   for(const c of S.crew){
     const sl=(I.B[c.id]||[]).slice().sort((a,b)=>I.dord[a.dayId]-I.dord[b.dayId]||tm(a.start)-tm(b.start));
@@ -369,22 +442,43 @@ function alerts(){
   }
   const ic=new Set(S.depts.filter(d=>d.ic).map(d=>d.id));
   if(ic.size)for(const d of S.days){
-    const sl=S.slots.filter(s=>s.dayId===d.id&&(I.A[s.id]||[]).length);
-    const pts=[...new Set(sl.flatMap(s=>[tm(s.start),tm(s.end)]))].sort((a,b)=>a-b);let gs=null,ge=null;
+    const es=Object.values(I.B).flat().filter(e=>e.dayId===d.id),pbs=pbOf(d.id);
+    const pts=[...new Set(es.flatMap(e=>[e.st,e.en]))].sort((a,b)=>a-b);let gs=null,ge=null;
     const flush=()=>{if(gs!==null){L.push({sev:1,dayId:d.id,t:gs,title:'No IC on duty',detail:`${hm(gs)}–${hm(ge)}: crew working with no IC assigned`});gs=null}};
-    for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],act=sl.filter(s=>tm(s.start)<=a&&tm(s.end)>=b);
-      if(act.some(s=>!ic.has(s.deptId))&&!act.some(s=>ic.has(s.deptId))){if(gs===null)gs=a;ge=b}else flush()}
+    for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],m=(a+b)/2,act=es.filter(e=>e.st<=a&&e.en>=b&&!e.brk.some(r=>r[0]<=m&&r[1]>=m));
+      if(!pbs.some(q=>q.a<=m&&q.b2>=m)&&act.some(e=>!ic.has(e.deptId))&&!act.some(e=>ic.has(e.deptId))){if(gs===null)gs=a;ge=b}else flush()}
     flush();
   }
   L.sort((a,b)=>a.sev-b.sev||(I.dord[a.dayId]??0)-(I.dord[b.dayId]??0)||a.t-b.t);
   AL=L;
 }
 
-function bar(s,l,pos){
-  const ids=I.A[s.id]||[],n=ids.length,st=statusOf(s),c=CF.has(s.id);
-  const tip=`${s.role} · ${s.start}–${s.end} · ${n}/${s.req}`+(n?'\n'+ids.map(id=>I.crew[id].name).join('\n'):'')+'\nDrag to move · drag an edge to resize';
-  const names=n?ids.map(id=>esc(short(I.crew[id].name))+badge(I.crew[id],s.deptId)).join(', '):'Unfilled';
-  return `<div class="bar st-${st}${c?' cf':''}${SEL===s.id?' on':''}" id="b-${esc(s.id)}" data-act="slot" data-id="${esc(s.id)}" data-drop="${esc(s.id)}" tabindex="0" role="button" style="${pos(tm(s.start),tm(s.end))};top:${l*34+4}px" title="${esc(tip)}"><i class="hl" aria-hidden="true"></i><b>${n}/${s.req}</b><span>${names}</span>${c?'<em>Clash</em>':''}<i class="bd" data-act="dupslot" data-id="${esc(s.id)}" role="button" aria-label="Duplicate slot" title="Duplicate (placed right after)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></i><i class="hr" aria-hidden="true"></i></div>`;
+const MC=[['Amber','#F59E0B'],['Sky','#38BDF8'],['Emerald','#34D399'],['Violet','#A78BFA'],['Rose','#FB7185'],['Slate','#A1A1AA']];
+const mkOf=dayId=>(S.markers||[]).filter(m=>m.dayId===dayId).sort((a,b)=>tm(a.time)-tm(b.time));
+/* slot header: overall headcount, coverage colours, slot drag/resize, duplicate, crew drop target */
+function bar(s,top,pos){
+  const AS=I.AS[s.id]||[],n=AS.length,cv=covOf(s),st=statusOf(s),c=CF.has(s.id),s0=tm(s.start),s1=slotEnd(s),L=Math.max(1,s1-s0),cnt=covCnt(s);
+  const P_=(a,b)=>`left:${(a-s0)/L*100}%;width:${(b-a)/L*100}%`;
+  const segs=cv.segs.map(g=>{const k=g.pb?'pb':g.act<g.req?(g.act===0?'bad':'warn'):g.act>g.req?'over':'ok';return `<i class="sg sg-${k}" style="${P_(g.a,g.b)}"></i>`}).join('');
+  const txt=!n?'Unfilled':cv.n&&cv.under.length?`Short ${cv.under.map(([x,y])=>`${hmS(x)}–${hmS(y)}`).join(', ')}`:`${n} crew`;
+  const tip=`${s.role} · ${s.start}–${s.end} · ${cnt}/${s.req} covered`+(n?'\n'+AS.map(a=>{const [x,y]=aw(a,s),br=abrk(a,s,x,y);return `${I.crew[a.crewId].name}: ${hm(x)}–${hmE(y)}${br.length?' (break '+br.map(b=>hm(b[0])+'–'+hm(b[1])).join(', ')+')':''}`}).join('\n'):'')+(cv.under.length&&n?'\nShort: '+cv.under.map(([x,y,k])=>`${hm(x)}–${hmE(y)} ${k}/${s.req}`).join(', '):'')+'\nDrag to move the slot · drag an edge to resize · drop a name here to assign';
+  return `<div class="bar hd sgd st-${st}${c?' cf':''}${SEL===s.id&&!CSEL?' on':''}" id="b-${esc(s.id)}" data-act="slot" data-id="${esc(s.id)}" data-drop="${esc(s.id)}" tabindex="0" role="button" style="${pos(s0,s1)};top:${top+3}px" title="${esc(tip)}">${segs}<i class="hl" aria-hidden="true"></i><b>${cnt}/${s.req}</b><span>${esc(txt)} · ${esc(s.start)}–${esc(s.end)}</span>${c?'<em>Clash</em>':''}<i class="bd" data-act="dupslot" data-id="${esc(s.id)}" role="button" aria-label="Duplicate slot" title="Duplicate (placed right after)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></i><i class="hr" aria-hidden="true"></i></div>`;
+}
+/* how a slot's block is laid out: header + one bar per person (stacked) or packed lanes (compact) */
+function layOf(s){
+  const AS=I.AS[s.id]||[],stk=P.layout!=='compact',rowH=stk?25:23,items=AS.map(a=>{const [x,y]=aw(a,s);return{a,x,y,row:0}}).sort((p,q)=>p.x-q.x||p.y-q.y);
+  let rows=0;const open=[];
+  if(stk){items.forEach((it,i)=>it.row=i);rows=items.length;for(let i=0;i<Math.max(0,s.req-items.length);i++)open.push(rows+i);rows+=open.length}
+  else{const ln=[];items.forEach(it=>{let r=ln.findIndex(e=>e<=it.x);if(r<0){r=ln.length;ln.push(0)}ln[r]=it.y;it.row=r});rows=ln.length;if(!items.length){open.push(0);rows=1}}
+  return{items,open,rowH,h:28+rows*rowH+4};
+}
+function cbar(s,it,top,h,pos){
+  const a=it.a,c=I.crew[a.crewId],x=it.x,y=it.y,w=why(c,s,[x,y]),br=abrk(a,s,x,y),dp=I.dept[s.deptId],L=Math.max(1,y-x),on=CSEL===a.id||(EXP===a.id&&SEL===s.id);
+  return `<div class="cbar${w?' cf':''}${on?' on':''}" id="cb-${esc(a.id)}" data-act="crew" data-id="${esc(a.id)}" data-drop="${esc(s.id)}" tabindex="0" role="button" style="${pos(x,y)};top:${top}px;height:${h}px;--dc:${col(dp?.color)}" title="${esc(`${c.name} · ${hm(x)}–${hmE(y)}${br.length?' · break '+br.map(b=>hm(b[0])+'–'+hm(b[1])).join(', '):''}${w?'\n'+w:''}\nDrag to move their time · drag an edge to change start or end · click for details`)}">${br.map(b=>`<i class="ob" style="left:${(b[0]-x)/L*100}%;width:${(b[1]-b[0])/L*100}%"><u>On break</u></i>`).join('')}<i class="hl" aria-hidden="true"></i><span class="cn">${esc(P.layout==='compact'?short(c.name):c.name)}</span>${badge(c,s.deptId)}<small class="pw">${hm(x)}–${hmE(y)}</small>${w?'<em>Clash</em>':''}<i class="hr" aria-hidden="true"></i></div>`;
+}
+function block(s,top,lay,pos){
+  const s0=tm(s.start),s1=slotEnd(s),base=top+28;
+  return bar(s,top,pos)+lay.items.map(it=>cbar(s,it,base+it.row*lay.rowH,lay.rowH-3,pos)).join('')+lay.open.map(r=>`<div class="seat2" style="${pos(s0,s1)};top:${base+r*lay.rowH}px;height:${lay.rowH-3}px">Open seat</div>`).join('');
 }
 const edgeT=m=>m<=0?'00:01':m>=1440?'23:59':hm(m),stS=m=>m<1?'00:01':hm(m);
 const fitPx=H=>Math.max(innerWidth<=760?450:0,($('#tl').clientWidth||900)-36-190)/H;
@@ -402,25 +496,29 @@ function renderTimeline(){
     if(di===0&&Z)zl=Math.round(Z/fitPx(H)*100)+'%';
     const stp=pxh>=300?15:pxh>=110?30:pxh>=48?60:pxh>=24?120:180;
     const pos=(a,b)=>`left:${P(a)}%;width:${(b-a)/span*100}%`;
-    const cv=dayCov(day.id);
+    const mks=mkOf(day.id),wpx=pxh*H,mrow=[],ends=[];mks.forEach(m=>{const pc=(tm(m.time)-r0)/span,x=pc*wpx,w=(m.label.length+6)*6.6+20,a=pc>.86?x-w:x,b=pc>.86?x:x+w;let r=ends.findIndex(e=>e<a-4);if(r<0){r=ends.length;ends.push(0)}ends[r]=b;mrow.push(r)});
+    const rh=22+Math.max(1,ends.length)*17,mkh=mks.length?`<div class="mks">${mks.map((m,mi)=>{const pc=(tm(m.time)-r0)/span*100;return `<div class="mk" style="left:${pc}%;--mc:${col(m.color)}"><button type="button" style="top:${mrow[mi]*17+1}px" class="mkf${pc>86?' rt':''}" data-act="mkedit" data-id="${esc(m.id)}" title="${esc(m.label)} at ${esc(m.time)}. Click to edit">${esc(m.label)} <b>${esc(m.time)}</b></button></div>`}).join('')}</div>`:'';
+    const cv=dayCov(day.id),pbl=pbOf(day.id),pbh=pbl.length?`<div class="pbs" aria-hidden="true">${pbl.map(b=>`<div class="pband" style="${pos(Math.max(r0,b.a),Math.min(r1,b.b2))}"><span>${esc(b.name||'Break')} · ${esc(b.start)}–${esc(b.end)}</span></div>`).join('')}</div>`:'';
     const nT=Math.floor(span/stp),tight=pxh*stp/60<84,ticks=Array.from({length:nT+1},(_,k)=>tight&&(k===1||k===nT-1)?'':`<span style="left:${k*stp/span*100}%">${edgeT(r0+k*stp)}</span>`).join('');
     const rows=S.depts.map(dp=>{
       const ds=sl.filter(s=>s.deptId===dp.id).sort((a,b)=>tm(a.start)-tm(b.start)),da=r=>`data-day="${esc(day.id)}" data-dept="${esc(dp.id)}" data-role="${esc(r)}" data-r0="${r0}" data-span="${span}"`;
-      let req=0,fil=0;ds.forEach(s=>{const n=(I.A[s.id]||[]).length;req+=s.req;fil+=Math.min(n,s.req)});
-      const pts=[...new Set(ds.flatMap(s=>[tm(s.start),tm(s.end)]))].sort((a,b)=>a-b),segs=[];
-      for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],act=ds.filter(s=>tm(s.start)<=a&&tm(s.end)>=b);if(!act.length)continue;
-        segs.push({a,b,rq:act.reduce((t,s)=>t+s.req,0),got:act.reduce((t,s)=>t+(I.A[s.id]||[]).length,0)})}
+      let req=0,fil=0;ds.forEach(s=>{const c=covOf(s);if(!c.hasReq)return;req+=s.req;fil+=Math.min(c.min,s.req)});
+      const EE=new Set();ds.forEach(s=>covOf(s).segs.forEach(g=>{EE.add(g.a);EE.add(g.b)}));const pts=[...EE].sort((a,b)=>a-b),segs=[];
+      for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];let rq=0,got=0,any=false;
+        ds.forEach(s=>{const g=covOf(s).segs.find(g=>g.a<=a&&g.b>=b);if(g){any=true;rq+=g.req;got+=g.act}});if(any&&(rq||got))segs.push({a,b,rq,got})}
       const mx=Math.max(1,...segs.map(g=>Math.max(g.rq,g.got)));
-      const strip=segs.map(g=>{const st=g.got<g.rq?'bad':g.got>g.rq?'over':'ok';return `<div class="seg s-${st}" style="${pos(g.a,g.b)};height:${4+10*Math.max(g.rq,g.got)/mx}px" title="${hm(g.a)}–${hm(g.b)} · ${g.got} of ${g.rq} crew"><i style="height:${Math.min(1,g.got/g.rq)*100}%"></i></div>`}).join('');
+      const strip=segs.map(g=>{const st=g.rq===0?'pb':g.got<g.rq?'bad':g.got>g.rq?'over':'ok';return `<div class="seg s-${st}" style="${pos(g.a,g.b)};height:${4+10*Math.max(g.rq,g.got)/mx}px" title="${hm(g.a)}–${hm(g.b)} · ${g.got} of ${g.rq} crew"><i style="height:${(g.rq?Math.min(1,g.got/g.rq):1)*100}%"></i></div>`}).join('');
       const groups=[],gm={};
       ds.forEach(s=>{const k=norm(s.role)||s.id;if(!gm[k]){gm[k]={name:s.role,list:[]};groups.push(gm[k])}gm[k].list.push(s)});
-      const rr=groups.map(g=>{const lanes=[];const bars=g.list.map(s=>{let l=lanes.findIndex(e=>e<=tm(s.start));if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=tm(s.end);return bar(s,l,pos)}).join('');
-        return `<div class="row"><div class="lab"><span title="${esc(g.name)}">${esc(g.name)}</span></div><div class="trk draw" ${da(g.name)} style="--h:${H};height:${lanes.length*34+8}px">${bars}</div></div>`}).join('');
+      const rr=groups.map(g=>{const lanes=[],place=g.list.map(s=>{let l=lanes.findIndex(e=>e<=tm(s.start));if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=slotEnd(s);return{s,l,lay:layOf(s)}});
+        const tops=[];let acc=0;lanes.forEach((_,i)=>{tops[i]=acc;acc+=Math.max(...place.filter(q=>q.l===i).map(q=>q.lay.h))});
+        const bars=place.map(q=>block(q.s,tops[q.l],q.lay,pos)).join('');
+        return `<div class="row rr"><div class="lab"><span title="${esc(g.name)}">${esc(g.name)}</span></div><div class="trk draw" ${da(g.name)} style="--h:${H};height:${acc+4}px">${bars}</div></div>`}).join('');
       return `<div class="row dh"><div class="lab"><i class="chip" style="background:${col(dp.color)}"></i><b title="${esc(dp.name)}">${esc(dp.name)}</b><small>${ds.length?`${fil}/${req}`:'no slots'}</small><button class="mini" data-act="newslot" data-day="${esc(day.id)}" data-dept="${esc(dp.id)}" aria-label="Add ${esc(dp.name)} slot on ${esc(day.name)}" title="Add slot">+</button></div><div class="trk strip draw" ${da('')} style="--h:${H}" title="Drag here to draw a new ${esc(dp.name)} slot">${strip}</div></div>${rr}`;
     }).join('');
-    return `<section class="day" id="day-${esc(day.id)}"><div class="dhd"><h2>${esc(day.name)}</h2><span class="muted">${esc(fmtDate(day.date))}</span><span class="pill ${cv.g?'pb':'pg'}">${cv.f}/${cv.r} filled${cv.g?` · ${cv.g} gap${cv.g>1?'s':''}`:''}</span><button class="btn sm" data-act="newslot" data-day="${esc(day.id)}">Add slot</button><button class="btn sm" data-act="copyday" data-day="${esc(day.id)}"${sl.length?'':' disabled'}>Copy day to…</button></div><div class="scroll"><div class="tl${Z?'':' fit'}${pxh>=110?' zq':''}" data-h="${H}"${Z?` style="width:${190+H*Z}px"`:''}><div class="row ax"><div class="lab"></div><div class="trk" style="--h:${H}">${ticks}</div></div>${rows}</div></div></section>`;
+    return `<section class="day" id="day-${esc(day.id)}"><div class="dhd"><h2>${esc(day.name)}</h2><span class="muted">${esc(fmtDate(day.date))}</span><span class="pill ${cv.g?'pb':'pg'}">${cv.f}/${cv.r} filled${cv.g?` · ${cv.g} gap${cv.g>1?'s':''}`:''}</span><button class="btn sm" data-act="newslot" data-day="${esc(day.id)}">Add slot</button><button class="btn sm" data-act="copyday" data-day="${esc(day.id)}"${sl.length?'':' disabled'}>Copy day to…</button></div><div class="scroll"><div class="tl${Z?'':' fit'}${pxh>=110?' zq':''}" data-h="${H}" style="--rh:${rh}px${Z?`;width:${190+H*Z}px`:''}">${pbh}${mkh}<div class="row ax"><div class="lab"><small class="muted">Click the ruler to add a marker</small></div><div class="trk ruler" data-act="ruler" data-day="${esc(day.id)}" data-r0="${r0}" data-span="${span}" style="--h:${H}" title="Click to add a timeline marker here">${ticks}</div></div>${rows}</div></div></section>`;
   }).join('');
-  const bar_=`<div class="tbar"><div class="lg"><span><i class="st-ok"></i>Full</span><span><i class="st-warn"></i>Short</span><span><i class="st-bad"></i>Unfilled</span><span><i class="st-over"></i>Overstaffed</span><span><i class="st-ok cf" style="box-shadow:inset 5px 0 0 var(--bad)"></i>Clash</span><span>Drag empty time to draw · drag a bar to move, edges to resize</span></div><div class="zm" role="group" aria-label="Timeline zoom"><button class="mini" data-act="zout" aria-label="Zoom out" title="Zoom out">−</button><button class="mini" data-act="zfit" title="Fit the whole day on screen">Fit day</button><button class="mini" data-act="zin" aria-label="Zoom in" title="Zoom in">+</button><span class="zl">${zl} · Ctrl + scroll</span></div></div>`;
+  const bar_=`<div class="tbar"><div class="lg"><span><i class="st-ok"></i>Full</span><span><i class="st-warn"></i>Short</span><span><i class="st-bad"></i>Unfilled</span><span><i class="st-over"></i>Overstaffed</span><span><i class="st-ok cf" style="box-shadow:inset 5px 0 0 var(--bad)"></i>Clash</span><span>Drag empty time to draw a slot · drag a slot or crew bar to move, edges to resize</span></div><div class="zm" role="group" aria-label="Timeline tools"><button class="btn sm" data-act="newmk" title="Add a cue marker such as Doors Open">+ Add marker</button><button class="btn sm" data-act="breaks" title="Production breaks and crew meal breaks" style="margin-right:10px">Breaks${S.breaks.length?` (${S.breaks.length})`:''}</button><button class="mini" data-act="zout" aria-label="Zoom out" title="Zoom out">−</button><button class="mini" data-act="zfit" title="Fit the whole day on screen">Fit day</button><button class="mini" data-act="zin" aria-label="Zoom in" title="Zoom in">+</button><span class="zl">${zl} · Ctrl + scroll</span></div></div>`;
   el.innerHTML=bar_+body;
   el.querySelectorAll('.day').forEach(d=>{const sc=d.querySelector('.scroll');if(!sc)return;if(keep[d.id]!=null)sc.scrollLeft=keep[d.id];else if(Z){const id=d.id.slice(4),m=Math.min(...S.slots.filter(s=>s.dayId===id).map(s=>tm(s.start)));if(isFinite(m))sc.scrollLeft=Math.max(0,(m-60)/60*Z)}});
 }
@@ -430,19 +528,30 @@ function setZoom(z,anc){const f=fitPx(firstH());Z=z==null||z<=f*1.02?null:Math.m
 function renderPool(){
   const s=SEL&&I.slot[SEL];$('#pall').hidden=!!s;$('#pslot').hidden=!s;
   if(s){
-    const ids=I.A[s.id]||[],dp=I.dept[s.deptId],av=[],na=[];
+    const AS=I.AS[s.id]||[],ids=AS.map(a=>a.crewId),dp=I.dept[s.deptId],cv=covOf(s),s0=tm(s.start),s1=slotEnd(s),av=[],na=[];
     S.crew.filter(c=>!ids.includes(c.id)).forEach(c=>{const w=why(c,s);(w?na:av).push({c,w})});
     const inD=c=>rolesOf(c).includes(s.deptId),prim=c=>rolesOf(c)[0]===s.deptId;
     const can=av.filter(x=>inD(x.c)).sort((a,b)=>(+!prim(a.c))-(+!prim(b.c))||hours(a.c)-hours(b.c)),oth=av.filter(x=>!inD(x.c)).sort((a,b)=>hours(a.c)-hours(b.c));
     const item=(c,sub)=>`<li class="it" draggable="true" data-drag="${esc(c.id)}"><div><div class="nm"><strong>${esc(c.name)}</strong>${badge(c,s.deptId)}</div><small>${sub}</small></div><button class="btn sm pri" data-act="assign" data-id="${esc(c.id)}">Assign</button></li>`;
-    $('#pslot').innerHTML=`<div class="ph"><div><small>${esc(I.day[s.dayId]?.name)} · ${esc(s.start)}–${esc(s.end)}</small><h3>${esc(s.role)}</h3><span class="tag"><i class="chip" style="background:${col(dp?.color)}"></i>${esc(dp?.name)}</span> <span class="pill p-${statusOf(s)}">${ids.length}/${s.req} assigned</span></div><button class="x" data-act="desel" aria-label="Close slot">×</button></div>
+    const ed=(a,x,y,br)=>{const k=esc(a.id);return `<div class="aed">
+      <div class="pre"><span class="lbl">Their time in this slot</span><button class="mini" data-act="apre" data-id="${k}" data-p="full">Full slot</button><button class="mini" data-act="apre" data-id="${k}" data-p="first">First half</button><button class="mini" data-act="apre" data-id="${k}" data-p="second">Second half</button></div>
+      <div class="tr"><input type="time" id="ast-${k}" aria-label="Their start time" value="${hm(x)}"><span>to</span><input type="time" id="aen-${k}" aria-label="Their end time" value="${hmE(y)}"><button class="btn sm pri" data-act="aset" data-id="${k}">Apply</button></div>
+      <div class="pre"><span class="lbl">Meal break</span>${br.map(b=>`<span class="brc">${hm(b[0])}–${hm(b[1])}<button class="mini" data-act="brm" data-id="${k}" data-s="${b[0]}" data-e="${b[1]}" aria-label="Remove break ${hm(b[0])} to ${hm(b[1])}">×</button></span>`).join('')}<button class="mini" data-act="badd" data-id="${k}" data-mins="30">+ 30 min</button><button class="mini" data-act="badd" data-id="${k}" data-mins="45">+ 45 min</button></div>
+      <div class="tr"><input type="time" id="bst-${k}" aria-label="Break start"><span>to</span><input type="time" id="ben-${k}" aria-label="Break end"><button class="btn sm" data-act="bset" data-id="${k}">Add break</button></div>
+      <p class="err" id="aerr-${k}"></p></div>`};
+    const asgLi=a=>{const c=I.crew[a.crewId],[x,y]=aw(a,s),br=abrk(a,s,x,y),w=why(c,s,[x,y]),part=x>s0||y<s1,op=EXP===a.id;
+      return `<li class="it asg${w?' warn':''}"><div class="ar"><div><div class="nm"><strong>${esc(c.name)}</strong>${badge(c,s.deptId)}</div><small>${part?`Covers ${hm(x)}–${hmE(y)}`:`Full slot ${esc(s.start)}–${esc(s.end)}`}${br.length?` · break ${br.map(b=>`${hm(b[0])}–${hm(b[1])}`).join(', ')}`:''}</small>${w?`<small class="badtxt">${esc(w)}</small>`:''}</div><button class="mini${op?' on':''}" data-act="aedit" data-id="${esc(a.id)}" aria-expanded="${op}" title="Set their own times and meal break">Times</button><button class="mini" data-act="unassign" data-id="${esc(c.id)}" aria-label="Remove ${esc(c.name)}" title="Remove">×</button></div>${op?ed(a,x,y,br):''}</li>`};
+    const pbs=pbOf(s.dayId).filter(b=>b.b2>s0&&b.a<s1);
+    $('#pslot').innerHTML=`<div class="ph"><div><small>${esc(I.day[s.dayId]?.name)} · ${esc(s.start)}–${esc(s.end)}</small><h3>${esc(s.role)}</h3><span class="tag"><i class="chip" style="background:${col(dp?.color)}"></i>${esc(dp?.name)}</span> <span class="pill p-${statusOf(s)}">${covCnt(s)}/${s.req} covered</span>${AS.length!==covCnt(s)?` <span class="tag">${AS.length} assigned</span>`:''}</div><button class="x" data-act="desel" aria-label="Close slot">×</button></div>
     <div class="row2"><button class="btn sm" data-act="editslot" data-id="${esc(s.id)}">Edit slot</button><button class="btn sm" data-act="dupslot" data-id="${esc(s.id)}" title="Copy placed right after this one">Duplicate</button><button class="btn sm" data-act="copyto" data-id="${esc(s.id)}">Copy to day…</button><button class="btn sm danger" data-act="delslot" data-id="${esc(s.id)}">Delete</button></div><p class="muted sm" style="margin:-4px 0 0">Ctrl+C copies this slot; Ctrl+V pastes it on the open day.</p>
     ${s.notes?`<p class="note">${esc(s.notes)}</p>`:''}
-    <h4>Assigned</h4><ul class="lst">${ids.map(id=>{const c=I.crew[id],w=why(c,s);return `<li class="it${w?' warn':''}"><div><div class="nm"><strong>${esc(c.name)}</strong>${badge(c,s.deptId)}</div><small${w?' class="badtxt"':''}>${esc(w||c.phone||'')}</small></div><button class="mini" data-act="unassign" data-id="${esc(id)}" aria-label="Remove ${esc(c.name)}" title="Remove">×</button></li>`}).join('')}${Array.from({length:Math.max(0,s.req-ids.length)},()=>`<li class="seat">Open seat</li>`).join('')}</ul>
+    ${cv.n&&cv.under.length?`<p class="note warnbox">Under-covered: ${cv.under.map(([x,y,k])=>`${hm(x)}–${hmE(y)} (${k}/${s.req})`).join(', ')}</p>`:''}
+    ${pbs.length?`<p class="muted sm">Production break during this slot (${pbs.map(b=>`${esc(b.name)} ${esc(b.start)}–${esc(b.end)}`).join(', ')}). It isn’t counted as short.</p>`:''}
+    <h4>Assigned</h4><ul class="lst">${AS.map(asgLi).join('')}${Array.from({length:Math.max(0,s.req-AS.length)},()=>`<li class="seat">Open seat</li>`).join('')}</ul>
     <h4>Free and can cover ${esc(dp?.name)} (${can.length})</h4>
-    <ul class="lst">${can.map(({c})=>item(c,`${prim(c)?'Primary':'Secondary role'} · ${fmtH(hours(c))} rostered`)).join('')||'<li class="muted pad">No one who covers this department is free. Check other departments below.</li>'}</ul>
+    <ul class="lst">${can.map(({c})=>item(c,`${prim(c)?'Primary':'Secondary role'} · ${fmtH(hours(c))} rostered`)).join('')||'<li class="muted pad">No one who covers this department is free for the whole slot. Check below for people free for part of it.</li>'}</ul>
     ${oth.length?`<details><summary>Free, other departments (${oth.length})</summary><ul class="lst">${oth.map(({c})=>item(c,`${esc(rolesOf(c).map(id=>I.dept[id].name).join(', ')||'No department set')} · ${fmtH(hours(c))}`)).join('')}</ul></details>`:''}
-    ${na.length?`<details><summary>Not free (${na.length})</summary><ul class="lst">${na.map(({c,w})=>`<li class="it dim"><div><strong>${esc(c.name)}</strong><small>${esc(w)}</small></div><button class="mini" data-act="assign" data-id="${esc(c.id)}" title="Assign anyway" aria-label="Assign ${esc(c.name)} anyway">+</button></li>`).join('')}</ul></details>`:''}`;
+    ${na.length?`<details${na.some(({c})=>freeWin(c,s))?' open':''}><summary>Not free for the whole slot (${na.length})</summary><ul class="lst">${na.map(({c,w})=>{const fw=freeWin(c,s);return `<li class="it dim${fw?' part':''}"><div><div class="nm"><strong>${esc(c.name)}</strong>${badge(c,s.deptId)}</div><small>${esc(w)}</small>${fw?`<small class="oktxt">Free ${hm(fw[0])}–${hmE(fw[1])}</small>`:''}</div>${fw?`<button class="btn sm" data-act="assignw" data-id="${esc(c.id)}" data-st="${fw[0]}" data-en="${fw[1]}" title="Assign them for the time they’re free">Assign part</button>`:`<button class="mini" data-act="assign" data-id="${esc(c.id)}" title="Assign anyway" aria-label="Assign ${esc(c.name)} anyway">+</button>`}</li>`}).join('')}</ul></details>`:''}`;
     return;
   }
   const q=norm($('#q').value);
@@ -473,11 +582,66 @@ function modal(title,body,foot,wide){$('#mt').textContent=title;$('#mb').innerHT
 function closeModal(){$('#ovl').hidden=true;$('#mb').innerHTML='';MH={}}
 function ask(title,text,ok,fn){modal(title,`<p>${esc(text)}</p>`,`<span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri danger" id="aok">${esc(ok)}</button>`);MH={};$('#aok').onclick=()=>{closeModal();fn()}}
 
-function assign(sid,cid){
+function assign(sid,cid,win){
   const s=I.slot[sid],c=I.crew[cid];if(!s||!c)return;
   if((I.A[sid]||[]).includes(cid)){toast(`${c.name} is already on this slot`);return}
-  const w=why(c,s);commit(()=>S.asg.push({id:uid(),slotId:sid,crewId:cid}));
-  toast(w?`Assigned ${c.name}, but there is a clash: ${w}`:`Assigned ${c.name} to ${s.role}`,w?'bad':'',true);
+  const w=why(c,s,win),id=uid();EXP=id;
+  commit(()=>S.asg.push(win?{id,slotId:sid,crewId:cid,start:stS(win[0]),end:hmE(win[1])}:{id,slotId:sid,crewId:cid}));
+  toast(w?`Assigned ${c.name}, but there is a clash: ${w}`:`Assigned ${c.name}${win?` for ${hm(win[0])}–${hmE(win[1])}`:''}. Use Times to adjust their hours or add a meal break.`,w?'bad':'',true);
+}
+function asgEdit(act,t){
+  const id=t.dataset.id,a0=S.asg.find(x=>x.id===id);if(!a0)return;const s=I.slot[a0.slotId];if(!s)return;
+  const s0=tm(s.start),s1=slotEnd(s),[x,y]=aw(a0,s),nm=short(I.crew[a0.crewId]?.name||''),err=m=>{const e=document.getElementById('aerr-'+id);if(e)e.textContent=m};
+  const val=k=>document.getElementById(k+id)?.value||'';
+  const tidy=o=>{const [p,q]=aw(o,s);o.breaks=(o.breaks||[]).filter(b=>tm(b.start)>=p&&tm(b.end)<=q).sort((u,v)=>tm(u.start)-tm(v.start));if(!o.breaks.length)delete o.breaks;if(p<=s0&&q>=s1){delete o.start;delete o.end}};
+  const upd=(fn,msg)=>{commit(()=>{const o=S.asg.find(q=>q.id===id);if(o){fn(o);tidy(o)}});if(msg)toast(msg,'',true)};
+  if(act==='apre'){const p=t.dataset.p,mid=Math.round((s0+s1)/2/15)*15;
+    upd(o=>{if(p==='full'){delete o.start;delete o.end}else if(p==='first'){o.start=s.start;o.end=hm(mid)}else{o.start=hm(mid);o.end=s.end}},`${nm}: ${p==='full'?`full slot ${s.start}–${s.end}`:p==='first'?`first half ${s.start}–${hm(mid)}`:`second half ${hm(mid)}–${s.end}`}`);return}
+  if(act==='aset'){const a=val('ast-'),b=val('aen-');if(!a||!b){err('Enter both times.');return}const p=tm(a),q=tm(b);
+    if(p<s0||q>s1){err(`Keep it inside the slot, ${s.start}–${s.end}.`);return}if(q-p<15){err('The end needs to be at least 15 minutes after the start.');return}
+    upd(o=>{o.start=stS(p);o.end=hmE(q)},`${nm} now covers ${hm(p)}–${hmE(q)}`);return}
+  const br=abrk(a0,s,x,y),hit=(p,q)=>br.some(r=>ov(r[0],r[1],p,q));
+  if(act==='badd'){const m=+t.dataset.mins;let p=Math.round(((x+y)/2-m/2)/15)*15;p=Math.max(x,Math.min(p,y-m));
+    if(hit(p,p+m)){const last=br[br.length-1];p=last?last[1]:x}
+    if(y-x<m+15||p+m>y||hit(p,p+m)){err('There isn’t room in their time for that break.');return}
+    upd(o=>{(o.breaks??=[]).push({start:hm(p),end:hm(p+m)})},`${nm} on break ${hm(p)}–${hm(p+m)}`);return}
+  if(act==='bset'){const a=val('bst-'),b=val('ben-');if(!a||!b){err('Enter the break’s start and end.');return}const p=tm(a),q=tm(b);
+    if(p<x||q>y){err(`Breaks must sit inside their time, ${hm(x)}–${hmE(y)}.`);return}if(q-p<5){err('The break needs an end after its start.');return}if(hit(p,q)){err('That overlaps another break.');return}
+    upd(o=>{(o.breaks??=[]).push({start:hm(p),end:hmE(q)})},`${nm} on break ${hm(p)}–${hmE(q)}`);return}
+  if(act==='brm'){const p=+t.dataset.s,q=+t.dataset.e;upd(o=>{o.breaks=(o.breaks||[]).filter(b=>!ov(Math.max(tm(b.start),x),Math.min(tm(b.end),y),p,q))},`Removed ${nm}’s break`)}
+}
+function markerForm(m,dayId,time){
+  if(!S.days.length){toast('Add a show day in Setup first','bad');return}
+  const n=!m;m=m||{dayId:dayId||(F!=='all'?F:S.days[0].id),time:time||'09:00',label:'',color:MC[0][1]};
+  modal(n?'Add timeline marker':'Edit timeline marker',`<form id="f" class="fm">
+  <label>Day<select name="dayId">${S.days.map(d=>`<option value="${esc(d.id)}"${d.id===m.dayId?' selected':''}>${esc(d.name)}</option>`).join('')}</select></label>
+  <label>Time<input type="time" name="time" value="${esc(m.time)}"></label>
+  <label class="full">Label<input name="label" list="mkl" maxlength="40" value="${esc(m.label)}" placeholder="e.g. Doors Open" autocomplete="off"><datalist id="mkl">${['Call Time','Bump In','Soundcheck','Tech Run','Doors Open','Show Start','Interval','Show End','Strike'].map(x=>`<option value="${x}">`).join('')}</datalist></label>
+  <div class="full"><span class="lbl">Colour</span><div class="ckl">${MC.map(([nm,c])=>`<label class="ck"><input type="radio" name="color" value="${c}"${c.toLowerCase()===String(m.color).toLowerCase()?' checked':''}><i class="chip" style="background:${c}"></i>${nm}</label>`).join('')}</div></div>
+  <p class="muted sm full" style="margin:0">Markers show as a dashed line down the timeline and are included in the PDF and backups.</p>
+  <p class="err full" id="ferr"></p><button hidden></button></form>`,
+  `${n?'':'<button class="btn danger" id="mdel">Delete marker</button>'}<span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" id="mok">${n?'Add marker':'Save'}</button>`);
+  if(n)setTimeout(()=>$('#f [name=label]')?.focus(),40);
+  const go=()=>{const v=Object.fromEntries(new FormData($('#f')));if(!String(v.label||'').trim()){$('#ferr').textContent='Give the marker a short label.';return}if(!v.time){$('#ferr').textContent='Pick a time.';return}
+    const o={dayId:v.dayId,time:v.time,label:v.label.trim(),color:col(v.color||MC[0][1])};closeModal();
+    commit(()=>{if(n)S.markers.push({id:uid(),...o});else Object.assign(S.markers.find(x=>x.id===m.id)||{},o)});toast(`${n?'Added':'Saved'} marker: ${o.label} ${o.time}`,'',true)};
+  $('#mok').onclick=go;$('#f').onsubmit=e=>{e.preventDefault();go()};
+  if(!n)$('#mdel').onclick=()=>{closeModal();commit(()=>{S.markers=S.markers.filter(x=>x.id!==m.id)});toast(`Deleted marker: ${m.label}`,'',true)};
+}
+function breaksForm(){
+  if(!S.days.length){toast('Add a show day in Setup first','bad');return}
+  const row=b=>`<div class="pbr" data-id="${esc(b.id||'')}"><select class="bday" aria-label="Day">${S.days.map(d=>`<option value="${esc(d.id)}"${d.id===b.dayId?' selected':''}>${esc(d.name)}</option>`).join('')}</select><input class="bnm" aria-label="Break name" value="${esc(b.name||'')}" placeholder="e.g. Lunch break"><input type="time" class="bst" aria-label="Start" value="${esc(b.start||'')}"><input type="time" class="ben" aria-label="End" value="${esc(b.end||'')}"><button type="button" class="mini" data-m="rmb" aria-label="Remove break">×</button></div>`;
+  const list=(S.breaks||[]).slice().sort((a,b)=>(I.dord[a.dayId]??0)-(I.dord[b.dayId]??0)||tm(a.start)-tm(b.start)),dd=F!=='all'?F:S.days[0].id;
+  modal('Breaks',`<h4>Production breaks (dark time)</h4><p class="muted sm">Show-wide pauses on an event day, such as lunch or dinner. They’re shaded across the timeline, and slots aren’t flagged as short or unfilled while one is on.</p>
+  <div id="pbl">${list.map(row).join('')}</div><p class="muted sm" id="pbe0"${list.length?' hidden':''}>No production breaks yet.</p>
+  <div class="row2"><select id="pbd" aria-label="Day for a new break" style="width:auto">${S.days.map(d=>`<option value="${esc(d.id)}"${d.id===dd?' selected':''}>${esc(d.name)}</option>`).join('')}<option value="*">Every day</option></select><button type="button" class="btn sm" data-m="pl">+ Lunch 12:30–13:30</button><button type="button" class="btn sm" data-m="pdn">+ Dinner 17:30–18:30</button><button type="button" class="btn sm" data-m="pcu">+ Custom</button></div>
+  <h4>Individual crew meal breaks</h4><p class="muted sm">Click a slot on the timeline, press <b>Times</b> next to an assigned crew member, then + 30 min or + 45 min. Their shift bar shows “On break” for that window, and the slot is checked for cover while they’re away.</p><p class="err" id="pberr"></p>`,
+  `<span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" id="pbok">Save breaks</button>`,true);
+  const add=(name,st,en)=>{const v=$('#pbd').value,ids=v==='*'?S.days.map(d=>d.id):[v];ids.forEach(d=>$('#pbl').insertAdjacentHTML('beforeend',row({dayId:d,name,start:st,end:en})));$('#pbe0').hidden=true;$('#pbl').lastElementChild?.querySelector(name?'.bst':'.bnm')?.focus()};
+  MH={rmb:t=>t.closest('.pbr').remove(),pl:()=>add('Lunch break','12:30','13:30'),pdn:()=>add('Dinner break','17:30','18:30'),pcu:()=>add('','','')};
+  $('#pbok').onclick=()=>{const rows=[...document.querySelectorAll('#pbl .pbr')].map(r=>({id:r.dataset.id||uid(),dayId:r.querySelector('.bday').value,name:r.querySelector('.bnm').value.trim()||'Break',start:r.querySelector('.bst').value,end:r.querySelector('.ben').value}));
+    const bad=rows.find(b=>!b.start||!b.end||tm(b.end)<=tm(b.start));if(bad){$('#pberr').textContent=`Check the times for “${bad.name}” on ${I.day[bad.dayId]?.name}: the end must be after the start.`;return}
+    closeModal();commit(()=>{S.breaks=rows});toast(`Saved ${rows.length} production break${rows.length===1?'':'s'}`,'',true)};
 }
 function delSlot(id){const s=I.slot[id];if(!s)return;if(SEL===id)SEL=null;commit(()=>{S.slots=S.slots.filter(x=>x.id!==id);S.asg=S.asg.filter(a=>a.slotId!==id)});toast(`Deleted ${s.role}`,'',true)}
 
@@ -643,7 +807,7 @@ function setupForm(){
     const depts=[...document.querySelectorAll('#sdepts .sr')].map(r=>({id:r.dataset.id||uid(),name:r.querySelector('.pn').value.trim(),color:r.querySelector('.pc').value,ic:r.querySelector('.pi').checked,short:r.querySelector('.ps').value.trim()})).filter(d=>d.name).map(d=>({...d,short:d.short||autoShort(d.name)}));
     const name=$('#sn').value.trim();closeModal();
     commit(()=>{const dk=new Set(days.map(d=>d.id)),pk=new Set(depts.map(d=>d.id));S.name=name;S.days=days;S.depts=depts;
-      S.slots=S.slots.filter(s=>dk.has(s.dayId)&&pk.has(s.deptId));
+      S.slots=S.slots.filter(s=>dk.has(s.dayId)&&pk.has(s.deptId));S.breaks=(S.breaks||[]).filter(b=>dk.has(b.dayId));S.markers=(S.markers||[]).filter(m=>dk.has(m.dayId));
       S.crew.forEach(c=>{c.depts=(c.depts||[]).filter(x=>pk.has(x));if(!pk.has(c.primary))c.primary=c.depts[0]||'';c.unavail=(c.unavail||[]).filter(u=>dk.has(u.dayId))})});
     toast('Setup saved','',true);
   };
@@ -654,11 +818,19 @@ const slug=s=>(String(s||'show').toLowerCase().replace(/[^a-z0-9]+/g,'-').replac
 const fname=(k,ext)=>`${slug(S.name)}-${k}-${new Date().toISOString().slice(0,10)}.${ext}`;
 function rosterRows(sep){
   const q=v=>{v=String(v??'');return sep===','?(/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v):v.replace(/[\t\n]/g,' ')};
-  const out=[['Day','Date','Department','Role','Start','End','Seat','Name','Phone','School','Status']];
-  const sl=S.slots.slice().sort((a,b)=>I.dord[a.dayId]-I.dord[b.dayId]||String(I.dept[a.deptId]?.name).localeCompare(String(I.dept[b.deptId]?.name))||tm(a.start)-tm(b.start));
-  for(const s of sl){const ids=I.A[s.id]||[],d=I.day[s.dayId],dp=I.dept[s.deptId];
-    for(let i=0;i<Math.max(s.req,ids.length);i++){const c=I.crew[ids[i]],w=c&&why(c,s);
-      out.push([d?.name,d?.date,dp?.name,s.role,s.start,s.end,`${i+1} of ${s.req}`,c?c.name:'UNFILLED',c?.phone,c?.school,c?(w?'Clash: '+w:'Assigned'):'Open'])}}
+  const out=[['Day','Date','Department','Role','Slot start','Slot end','Seat','Name','Covers from','Covers to','Meal breaks','Phone','School','Status']];
+  for(const d of S.days){
+    const sl=S.slots.filter(s=>s.dayId===d.id).sort((a,b)=>String(I.dept[a.deptId]?.name).localeCompare(String(I.dept[b.deptId]?.name))||tm(a.start)-tm(b.start));
+    for(const s of sl){const AS=I.AS[s.id]||[],dp=I.dept[s.deptId],cv=covOf(s);
+      for(let i=0;i<Math.max(s.req,AS.length);i++){const a=AS[i],c=a&&I.crew[a.crewId];
+        if(!c){out.push([d.name,d.date,dp?.name,s.role,s.start,s.end,`${i+1} of ${s.req}`,'UNFILLED','','','','','','Open']);continue}
+        const [x,y]=aw(a,s),br=abrk(a,s,x,y),w=why(c,s,[x,y]);
+        out.push([d.name,d.date,dp?.name,s.role,s.start,s.end,`${i+1} of ${s.req}`,c.name,hm(x),hmE(y),br.map(b=>`${hm(b[0])}-${hm(b[1])}`).join('; '),c.phone,c.school,w?'Clash: '+w:(x>tm(s.start)||y<slotEnd(s))?'Assigned (part of slot)':'Assigned'])}
+      if(cv.n&&cv.under.length)out.push([d.name,d.date,dp?.name,s.role,s.start,s.end,'','UNDER-COVERED','','','','','',cv.under.map(([x,y,k])=>`${hm(x)}-${hmE(y)} ${k}/${s.req}`).join('; ')]);
+    }
+    for(const m of mkOf(d.id))out.push([d.name,d.date,'','Marker: '+m.label,m.time,'','','','','','','','','Marker']);
+    for(const b of pbOf(d.id).sort((p,r)=>p.a-r.a))out.push([d.name,d.date,'All departments',`Production break: ${b.name}`,b.start,b.end,'','','','','','','','Break']);
+  }
   return out.map(r=>r.map(q).join(sep)).join('\n');
 }
 const backup=()=>JSON.stringify({app:'crew-coverage',version:1,exported:new Date().toISOString(),data:S},null,1);
@@ -674,15 +846,15 @@ async function give(name,data){
 function copy(text,msg,name){try{navigator.clipboard.writeText(text).then(()=>toast(msg),()=>showOut(name||'export.txt',text,'Couldn’t copy automatically'))}catch(e){showOut(name||'export.txt',text,'Couldn’t copy automatically')}}
 function restore(txt){
   try{const o=JSON.parse(txt),d=o.data||o;if(!Array.isArray(d.days)||!Array.isArray(d.crew)||!Array.isArray(d.slots))throw 0;
-    ask('Restore this backup?',`This replaces everything with the backup: ${d.crew.length} crew and ${d.slots.length} slots across ${d.days.length} days.`,'Restore',()=>{SEL=null;F='all';commit(()=>{S=migrate({name:String(d.name||''),sample:false,days:d.days,depts:d.depts||[],slots:d.slots,crew:d.crew.map(c=>({depts:[],unavail:[],...c})),asg:d.asg||[]})});toast('Backup restored','',true)});
+    ask('Restore this backup?',`This replaces everything with the backup: ${d.crew.length} crew and ${d.slots.length} slots across ${d.days.length} days.`,'Restore',()=>{SEL=null;F='all';commit(()=>{S=migrate({name:String(d.name||''),sample:false,days:d.days,depts:d.depts||[],slots:d.slots,crew:d.crew.map(c=>({depts:[],unavail:[],...c})),asg:d.asg||[],breaks:d.breaks||[],markers:d.markers||[]})});toast('Backup restored','',true)});
   }catch(e){const r=$('#rerr');if(r)r.textContent='That doesn’t look like a backup from this planner.'}
 }
 function exportForm(){
   const dsel=F!=='all'?F:'all';
-  modal('Export and backup',`<h4>Crew schedule PDF</h4><p class="muted sm">Landscape, one page per event day, laid out like the timeline: departments, roles, times and crew names. Phone numbers, admin numbers, schools, notes, remarks and unavailability reasons are left out, so it’s safe to send to crew.</p>
+  modal('Export and backup',`<h4>Crew schedule PDF</h4><p class="muted sm">Landscape, one page per event day, laid out like the timeline: departments, roles, each person’s actual covered times, meal breaks, shaded production breaks and timeline markers. Phone numbers, admin numbers, schools, notes, remarks and unavailability reasons are left out, so it’s safe to send to crew.</p>
   <div class="fm"><label>Days<select id="pdfd"><option value="all"${dsel==='all'?' selected':''}>All event days (one page each)</option>${S.days.map(d=>`<option value="${esc(d.id)}"${dsel===d.id?' selected':''}>${esc(d.name)} only</option>`).join('')}</select></label><label class="ck" style="align-self:end"><input type="checkbox" id="pdfl" checked> Add a “who’s on” list under each day</label></div>
   <div class="row2"><button class="btn sm pri" data-m="pdf">Download PDF</button></div>
-  <h4>Roster for your ICs</h4><p class="muted sm">One row per seat, with open seats marked UNFILLED. Opens in Excel or Google Sheets.</p>
+  <h4>Roster for your ICs</h4><p class="muted sm">One row per seat with each person’s actual covered times and meal breaks. Open seats say UNFILLED, under-covered windows and production breaks get their own rows. Opens in Excel or Google Sheets.</p>
   <div class="row2"><button class="btn sm pri" data-m="csv">Download roster .csv</button><button class="btn sm" data-m="tsv">Copy roster for Google Sheets</button></div>
   <h4>Backup</h4><p class="muted sm">Your data lives in this browser only. Save a backup file before clearing your browser or moving laptops.</p>
   <div class="row2"><button class="btn sm pri" data-m="json">Download backup .json</button><button class="btn sm" data-m="cjson">Copy backup</button></div>
@@ -705,6 +877,8 @@ function prefsForm(){
   modal('Preferences',`<h4>Accent colour</h4><div class="sws">${SW.map(([n,x])=>`<button type="button" class="sw" data-m="sw" data-h="${x}" aria-pressed="${acc().toLowerCase()===x.toLowerCase()}"><i style="background:${x}"></i><span>${n}</span></button>`).join('')}</div>
   <label class="fm1" style="margin-top:12px">Custom colour<span class="crow"><input type="color" id="pcol" aria-label="Pick a custom colour" value="${acc()}"><input id="phex" aria-label="Hex code" value="${acc()}" maxlength="7" spellcheck="false" autocomplete="off"></span></label>
   <p class="muted sm" style="margin-top:8px">Changes the highlight colour only. Department colours and the red, amber and green status colours stay as they are.</p>
+  <h4>Timeline bar layout</h4>
+  <fieldset class="rad"><legend class="lbl">Crew bars inside each slot</legend><label><input type="radio" name="lay" value="stacked"${P.layout!=='compact'?' checked':''}> Stacked (detailed): one row per person with full names and drag handles</label><label><input type="radio" name="lay" value="compact"${P.layout==='compact'?' checked':''}> Compact (side by side): people share a row unless their times overlap</label></fieldset>
   <h4>Drawing slots on the timeline</h4>
   <fieldset class="rad"><legend class="lbl">Snap to</legend><label><input type="radio" name="snap" value="15"${P.snap==15?' checked':''}> 15 minutes</label><label><input type="radio" name="snap" value="30"${P.snap==30?' checked':''}> 30 minutes</label></fieldset>
   <fieldset class="rad"><legend class="lbl">When you let go on a role row</legend><label><input type="radio" name="inst" value="0"${P.instant?'':' checked'}> Open the quick-assign popover</label><label><input type="radio" name="inst" value="1"${P.instant?' checked':''}> Create the slot straight away (1 crew needed)</label></fieldset>
@@ -714,6 +888,7 @@ function prefsForm(){
   $('#pcol').oninput=e=>setA(e.target.value,'c');
   $('#phex').oninput=e=>{let v=e.target.value.trim();if(v&&v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v))setA(v,'h')};
   document.querySelectorAll('input[name=snap]').forEach(r=>r.onchange=()=>{P.snap=+r.value;savePrefs()});
+  document.querySelectorAll('input[name=lay]').forEach(r=>r.onchange=()=>{P.layout=r.value;savePrefs();render()});
   document.querySelectorAll('input[name=inst]').forEach(r=>r.onchange=()=>{P.instant=r.value==='1';savePrefs()});
 }
 
@@ -752,6 +927,10 @@ document.addEventListener('pointerdown',e=>{
   const t=e.target instanceof Element?e.target:null;if(!t)return;
   const qp=document.getElementById('qp');if(qp&&!qp.contains(t)){closeQuick();document.querySelectorAll('.ghost').forEach(g=>g.remove());if(!t.closest('.trk.draw'))return}
   if(e.button!==0||PD)return;
+  const cb=t.closest('.cbar');
+  if(cb){const a=S.asg.find(x=>x.id===cb.dataset.id),s=a&&I.slot[a.slotId],trk=cb.parentElement;if(!s||!trk?.dataset.r0)return;const [x,y]=aw(a,s);
+    PD={kind:'crew',mode:t.closest('.hl')?'l':t.closest('.hr')?'r':'m',bar:cb,trk,s,asg:a,lo:tm(s.start),hi:slotEnd(s),x0:e.clientX,m0:PX(trk,e.clientX),a:x,b:y,na:x,nb:y,moved:false,id:e.pointerId};
+    try{cb.setPointerCapture(e.pointerId)}catch(_){}return}
   if(t.closest('.bd'))return;
   const b=t.closest('.bar');
   if(b){const trk=b.parentElement,s=I.slot[b.dataset.id];if(!s||!trk?.dataset.r0)return;
@@ -765,6 +944,10 @@ document.addEventListener('pointermove',e=>{
   if(!PD.moved&&Math.abs(e.clientX-PD.x0)<4)return;PD.moved=true;
   const r0=+PD.trk.dataset.r0,r1=r0+ +PD.trk.dataset.span;
   if(PD.kind==='new'){const c=snap(PX(PD.trk,e.clientX));PD.a=Math.min(PD.start,c);PD.b=Math.max(PD.start,c);if(PD.b>PD.a)ghost(PD.trk,PD.a,PD.b);return}
+  if(PD.kind==='crew'){const d=snap(PX(PD.trk,e.clientX)-PD.m0);let a=PD.a,b=PD.b;const len=b-a,lo=PD.lo,hi=PD.hi;
+    if(PD.mode==='m'){a=Math.min(Math.max(PD.a+d,lo),hi-len);b=a+len}else if(PD.mode==='l')a=Math.min(Math.max(PD.a+d,lo),b-Math.min(P.snap,b-lo));else b=Math.max(Math.min(PD.b+d,hi),a+Math.min(P.snap,hi-a));
+    PD.na=a;PD.nb=b;const sp=r1-r0;PD.bar.style.left=(a-r0)/sp*100+'%';PD.bar.style.width=(b-a)/sp*100+'%';PD.bar.classList.add('dragging');
+    const pw=PD.bar.querySelector('.pw');if(pw)pw.textContent=`${hm(a)} – ${hmE(b)}`;return}
   const d=snap(PX(PD.trk,e.clientX)-PD.m0);let a=PD.a,b=PD.b;const len=b-a;
   if(PD.mode==='m'){a=Math.min(Math.max(PD.a+d,r0),r1-len);b=a+len}
   else if(PD.mode==='l')a=Math.min(Math.max(PD.a+d,r0),b-P.snap);
@@ -776,10 +959,17 @@ function endPD(e,cancel){
   if(!PD||e.pointerId!==PD.id)return;const d=PD;PD=null;
   if(d.moved){SUP=true;setTimeout(()=>{SUP=false},60)}
   if(cancel){render();return}
+  if(d.kind==='crew'){if(!d.moved)return;if(d.na===d.a&&d.nb===d.b){render();return}
+    const id=d.asg.id,s=d.s,s0=tm(s.start),s1=slotEnd(s),dl=d.mode==='m'?d.na-d.a:0,p=d.na,q=d.nb;
+    commit(()=>{const o=S.asg.find(z=>z.id===id);if(!o)return;o.start=stS(p);o.end=hmE(q);
+      if(o.breaks){if(dl)o.breaks=o.breaks.map(r=>({start:hm(Math.max(0,tm(r.start)+dl)),end:hmE(Math.min(1440,tm(r.end)+dl))}));o.breaks=o.breaks.filter(r=>tm(r.start)>=p&&tm(r.end)<=q);if(!o.breaks.length)delete o.breaks}
+      if(p<=s0&&q>=s1){delete o.start;delete o.end}});
+    const c=I.crew[d.asg.crewId],w=c&&I.slot[s.id]&&why(c,I.slot[s.id],[p,q]);
+    toast(`${short(c?.name||'')} now ${hm(p)}–${hmE(q)}${w?` · clash: ${w}`:''}`,w?'bad':'',true);return}
   if(d.kind==='bar'){if(!d.moved)return;
     if(d.na===d.a&&d.nb===d.b){render();return}
-    const s=d.s;commit(()=>{const x=S.slots.find(q=>q.id===s.id);if(x){x.start=stS(d.na);x.end=endStr(d.nb)}});
-    const cl=(I.A[s.id]||[]).map(id=>I.crew[id]).filter(c=>c&&why(c,I.slot[s.id]));
+    const s=d.s,dl=d.mode==='m'?d.na-d.a:0;commit(()=>{const x=S.slots.find(q=>q.id===s.id);if(x){x.start=stS(d.na);x.end=endStr(d.nb)}if(dl)S.asg.filter(a=>a.slotId===s.id).forEach(a=>{if(a.start)a.start=stS(Math.max(0,tm(a.start)+dl));if(a.end)a.end=hmE(Math.min(1440,tm(a.end)+dl));if(a.breaks)a.breaks=a.breaks.map(b=>({start:hm(Math.max(0,tm(b.start)+dl)),end:hmE(Math.min(1440,tm(b.end)+dl))}))})});
+    const cl=(I.AS[s.id]||[]).filter(a=>{const c=I.crew[a.crewId];return c&&why(c,I.slot[s.id],aw(a,I.slot[s.id]))}).map(a=>I.crew[a.crewId]);
     toast(`${s.role} now ${hm(d.na)}–${endStr(d.nb)}${cl.length?` · clash for ${cl.map(c=>short(c.name)).join(', ')}`:''}`,cl.length?'bad':'',true);return}
   if(!d.moved||d.b-d.a<P.snap){d.trk.querySelector('.ghost')?.remove();return}
   const o={dayId:d.trk.dataset.day,deptId:d.trk.dataset.dept,role:d.trk.dataset.role,a:d.a,b:d.b};
@@ -790,15 +980,18 @@ document.addEventListener('pointercancel',e=>endPD(e,true));
 document.addEventListener('click',e=>{if(SUP){SUP=false;e.stopPropagation();e.preventDefault()}},true);
 
 /* ---------- copy, paste, duplicate ---------- */
-function conflictS(cid,s){const c=S.crew.find(x=>x.id===cid);if(!c)return 'removed';
-  for(const u of c.unavail||[])if(u.dayId===s.dayId&&ov(tm(u.start),tm(u.end),tm(s.start),tm(s.end)))return 'unavailable';
-  for(const a of S.asg)if(a.crewId===cid&&a.slotId!==s.id){const o=S.slots.find(x=>x.id===a.slotId);if(o&&o.dayId===s.dayId&&isIC(o.deptId)===isIC(s.deptId)&&ov(tm(o.start),tm(o.end),tm(s.start),tm(s.end)))return 'already booked'}
+function conflictS(cid,s,w){const c=S.crew.find(x=>x.id===cid);if(!c)return 'removed';const [x,y]=w||[tm(s.start),slotEnd(s)];
+  for(const u of c.unavail||[])if(u.dayId===s.dayId&&ov(tm(u.start),tm(u.end),x,y))return 'unavailable';
+  for(const a of S.asg)if(a.crewId===cid&&a.slotId!==s.id){const o=S.slots.find(z=>z.id===a.slotId);if(o&&o.dayId===s.dayId&&isIC(o.deptId)===isIC(s.deptId)){const [p,q]=aw(a,o);if(ov(p,q,x,y))return 'already booked'}}
   return null}
-const snapSrc=list=>list.map(s=>({s:{...s},crew:(I.A[s.id]||[]).slice()}));
+const snapSrc=list=>list.map(s=>({s:{...s},crew:(I.AS[s.id]||[]).map(a=>({crewId:a.crewId,start:a.start,end:a.end,breaks:a.breaks?a.breaks.map(b=>({...b})):undefined}))}));
 function cloneSlots(src,dayId,off,withCrew,skipped){const out=[];
   for(const {s,crew} of src){const a=tm(s.start)+off,b=Math.min(1440,tm(s.end)+off);if(b-a<5)continue;
-    const ns={...s,id:uid(),dayId,start:hm(a),end:endStr(b)};S.slots.push(ns);out.push(ns);
-    if(withCrew)for(const cid of crew){const w=conflictS(cid,ns);if(w){skipped.push(`${short(I.crew[cid]?.name||'?')} (${w})`);continue}S.asg.push({id:uid(),slotId:ns.id,crewId:cid})}}
+    const ns={...s,id:uid(),dayId,start:stS(a),end:endStr(b)};S.slots.push(ns);out.push(ns);
+    if(withCrew)for(const e of crew){const na={id:uid(),slotId:ns.id,crewId:e.crewId};
+      if(e.start)na.start=stS(Math.max(0,tm(e.start)+off));if(e.end)na.end=hmE(Math.min(1440,tm(e.end)+off));
+      if(e.breaks?.length)na.breaks=e.breaks.map(r=>({start:hm(Math.max(0,tm(r.start)+off)),end:hmE(Math.min(1440,tm(r.end)+off))}));
+      const w=conflictS(e.crewId,ns,aw(na,ns));if(w){skipped.push(`${short(I.crew[e.crewId]?.name||'?')} (${w})`);continue}S.asg.push(na)}}
   return out}
 const skipTxt=sk=>sk.length?` Left off: ${sk.slice(0,4).join(', ')}${sk.length>4?` +${sk.length-4} more`:''}.`:'';
 function dupSlot(id){const s=I.slot[id];if(!s)return;const len=tm(s.end)-tm(s.start),off=tm(s.end)+len<=1440?len:0,sk=[];let ns;
@@ -826,7 +1019,8 @@ function copyForm(slotId,dayId){
     if(mode==='day'&&rep&&tg.includes(from)){$('#cerr').textContent='Can’t clear the day you’re copying from. Untick it.';return}
     const srcs=snapSrc(list),sk=[];let made=0;closeModal();
     commit(()=>{if(rep){const kill=new Set(S.slots.filter(x=>tg.includes(x.dayId)).map(x=>x.id));S.slots=S.slots.filter(x=>!kill.has(x.id));S.asg=S.asg.filter(a=>!kill.has(a.slotId))}
-      for(const d of tg)made+=cloneSlots(srcs,d,0,crew,sk).length});
+      const mksrc=mode==='day'?(S.markers||[]).filter(m=>m.dayId===from).map(m=>({...m})):[],pbsrc=mode==='day'?(S.breaks||[]).filter(b=>b.dayId===from).map(b=>({...b})):[];
+      for(const d of tg){made+=cloneSlots(srcs,d,0,crew,sk).length;pbsrc.forEach(b=>{if(!S.breaks.some(x=>x.dayId===d&&x.start===b.start&&x.end===b.end))S.breaks.push({...b,id:uid(),dayId:d})});mksrc.forEach(m=>{if(!S.markers.some(x=>x.dayId===d&&x.time===m.time&&x.label===m.label))S.markers.push({...m,id:uid(),dayId:d})})}});
     toast(`Copied ${made} slot${made===1?'':'s'} to ${tg.map(d=>I.day[d]?.name).join(', ')}.${skipTxt(sk)}`,sk.length?'bad':'',true)};
 }
 
@@ -851,40 +1045,46 @@ function buildPDF(dayIds,withList){
   const Ln=(x1,y1,x2,y2,c,w)=>ops.push(`q ${rgb(c)} RG ${w||0.5} w ${f2(x1)} ${f2(HH-y1)} m ${f2(x2)} ${f2(HH-y2)} l S Q`);
   const Tx=(x,yy,s,z,b,c)=>ops.push(`BT /${b?'F2':'F1'} ${z} Tf ${rgb(c||'#15171c')} rg ${f2(x)} ${f2(HH-yy)} Td (${pt(s).replace(/[\\()]/g,m=>'\\'+m)}) Tj ET`);
   const TxR=(xr,yy,s,z,b,c)=>Tx(xr-twid(s,z,b),yy,s,z,b,c);
-  const ST={ok:['#e8f6ee','#2f9e5a'],warn:['#fff4d6','#c98a00'],bad:['#fdecec','#d64545'],over:['#e5f2fb','#2b86c5']};
+  const ST={ok:['#e8f6ee','#2f9e5a'],warn:['#fff4d6','#c98a00'],bad:['#fdecec','#d64545'],over:['#e5f2fb','#2b86c5'],pb:['#e7e9ee','#9aa0ab']};
   const gen=`Generated ${fmtTS(new Date().toISOString())}`;
   for(const dayId of dayIds){const day=I.day[dayId];if(!day)continue;
     const sl=S.slots.filter(s=>s.dayId===dayId);
-    let r0=sl.length?Math.floor(Math.min(...sl.map(s=>tm(s.start)))/60)*60:540,r1=sl.length?Math.ceil(Math.max(...sl.map(s=>tm(s.end)))/60)*60:1080;if(r1-r0<240)r1=Math.min(1440,r0+240);
+    const mk0=mkOf(dayId),tt=[...sl.flatMap(s=>[tm(s.start),slotEnd(s)]),...mk0.map(m=>tm(m.time))];
+    let r0=tt.length?Math.floor(Math.min(...tt)/60)*60:540,r1=tt.length?Math.min(1440,Math.ceil(Math.max(...tt)/60)*60):1080;if(r1-r0<240)r1=Math.min(1440,r0+240);if(r1-r0<240)r0=Math.max(0,r1-240);
     const span=r1-r0,X=m=>TX+(m-r0)/span*TW,stp=TW/(span/60)>=34?60:120;
     const ticks=[];for(let t=r0;t<=r1;t+=stp)ticks.push(t);
+    const mks=mk0.filter(m=>tm(m.time)>=r0&&tm(m.time)<=r1),mark=(yy,hh)=>mks.forEach(m=>{const x=X(tm(m.time));ops.push(`q ${rgb(m.color)} RG 0.9 w [3 2] 0 d ${f2(x)} ${f2(HH-yy)} m ${f2(x)} ${f2(HH-yy-hh)} l S Q`)});
+    const pbs=pbOf(dayId).filter(b=>b.b2>r0&&b.a<r1),band=(yy,hh)=>pbs.forEach(b=>{const a=X(Math.max(r0,b.a));Rc(a,yy,X(Math.min(r1,b.b2))-a,hh,'#eceef2')});
     const page=cont=>{ops=[];pages.push(ops);pn++;
       Tx(M,M+12,S.name||'Crew schedule',15,true);
-      Tx(M,M+28,`${day.name}${day.date?' \xb7 '+fmtDate(day.date):''}${cont?'  (continued)':''}`,10.5,false,'#4b5160');
-      let lx=W-M;[['Unfilled','bad'],['Short','warn'],['Full','ok']].forEach(([l,k])=>{const w=twid(l,8);lx-=w;Tx(lx,M+12,l,8,false,'#4b5160');lx-=14;Rc(lx,M+4.5,10,9,ST[k][0],ST[k][1],k==='bad');lx-=12});
+      Tx(M,M+28,fitT(`${day.name}${day.date?' \xb7 '+fmtDate(day.date):''}${cont?'  (continued)':''}${pbs.length?`     Production breaks: ${pbs.map(b=>`${b.name} ${b.start}-${b.end}`).join(', ')}`:''}${mks.length?`     Markers: ${mks.map(m=>`${m.label} ${m.time}`).join(', ')}`:''}`,W-2*M-180,10.5),10.5,false,'#4b5160');
+      let lx=W-M;[['Break','pb'],['Unfilled','bad'],['Short','warn'],['Full','ok']].forEach(([l,k])=>{const w=twid(l,8);lx-=w;Tx(lx,M+12,l,8,false,'#4b5160');lx-=14;Rc(lx,M+4.5,10,9,ST[k][0],ST[k][1],k==='bad');lx-=12});
       TxR(W-M,M+28,gen,8,false,'#6b7280');
       Ln(M,M+36,W-M,M+36,'#d5d9e2',0.8);
       Tx(M,HH-M+2,'Crew copy: phone numbers, admin numbers, notes and availability reasons are not included.',7.5,false,'#6b7280');TxR(W-M,HH-M+2,`Page ${pn}`,7.5,false,'#6b7280');
       y=M+46;};
-    const axis=()=>{ticks.forEach((t,i)=>{const s=hm(t),w=twid(s,7.5);const x=i===0?X(t):i===ticks.length-1?X(t)-w:X(t)-w/2;Tx(x,y+8,s,7.5,false,'#6b7280')});y+=13};
+    const axis=()=>{pbs.forEach(b=>{const a=X(Math.max(r0,b.a)),w=X(Math.min(r1,b.b2))-a;Rc(a,y-1,w,12,'#eceef2')});ticks.forEach((t,i)=>{const s=hm(t),w=twid(s,7.5);const x=i===0?X(t):i===ticks.length-1?X(t)-w:X(t)-w/2;Tx(x,y+8,s,7.5,false,'#6b7280')});y+=13;
+      if(mks.length){let lastR=-1e9,row=0;mks.forEach(m=>{const x=X(tm(m.time)),s=`${m.label} ${m.time}`,w=twid(s,6.8,true)+8;row=x<lastR?row+1:0;if(row>1)row=0;const yy=y+row*10;Rc(x,yy,w,9,m.color);Tx(x+3,yy+6.8,s,6.8,true,'#111318');if(row===0)lastR=x+w+4});y+=(mks.length>1?21:11)}};
     page(false);axis();
     if(!sl.length){Tx(M,y+20,'No slots scheduled for this day.',10,false,'#4b5160');continue}
     for(const dp of S.depts){
       const ds=sl.filter(s=>s.deptId===dp.id).sort((a,b)=>tm(a.start)-tm(b.start));if(!ds.length)continue;
-      let req=0,fil=0;ds.forEach(s=>{const n=(I.A[s.id]||[]).length;req+=s.req;fil+=Math.min(n,s.req)});
+      let req=0,fil=0;ds.forEach(s=>{const c=covOf(s);if(!c.hasReq)return;req+=s.req;fil+=Math.min(c.min,s.req)});
       const groups=[],gm={};ds.forEach(s=>{const k=norm(s.role)||s.id;if(!gm[k]){gm[k]={name:s.role,list:[]};groups.push(gm[k])}gm[k].list.push(s)});
       groups.forEach(g=>{const lanes=[];g.pl=g.list.map(s=>{let l=lanes.findIndex(e=>e<=tm(s.start));if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=tm(s.end);return[s,l]});g.h=lanes.length*19+5});
-      const head=cont=>{Rc(M,y,W-2*M,16,'#eef1f6');Rc(M+6,y+4.5,7,7,dp.color);Tx(M+18,y+11.3,fitT(dp.name+(cont?' (cont.)':''),LW-80,9,true),9,true);TxR(TX-8,y+11.3,`${fil}/${req} filled`,7.5,false,'#4b5160');y+=17};
+      const head=cont=>{Rc(M,y,W-2*M,16,'#eef1f6');band(y,16);mark(y,16);Rc(M+6,y+4.5,7,7,dp.color);Tx(M+18,y+11.3,fitT(dp.name+(cont?' (cont.)':''),LW-80,9,true),9,true);TxR(TX-8,y+11.3,`${fil}/${req} filled`,7.5,false,'#4b5160');y+=17};
       if(y+17+groups[0].h>BOT){page(true);axis()}
       head(false);
       for(const g of groups){
         if(y+g.h>BOT){page(true);axis();head(true)}
-        ticks.forEach(t=>Ln(X(t),y,X(t),y+g.h,'#e3e6ec',0.4));
+        band(y,g.h);ticks.forEach(t=>Ln(X(t),y,X(t),y+g.h,'#e3e6ec',0.4));mark(y,g.h);
         Tx(M+6,y+12.5,fitT(g.name,LW-14,8.5),8.5,false,'#2a2e37');
-        for(const [s,l] of g.pl){const ids=I.A[s.id]||[],n=ids.length,st=statusOf(s),bx=X(tm(s.start)),bw=Math.max(6,X(Math.min(tm(s.end),r1))-bx),by=y+3+l*19;
-          Rc(bx,by,bw,15,ST[st][0],ST[st][1],st==='bad');
-          const nm=ids.map(id=>{const c=I.crew[id],r=rolesOf(c),cov=r.length>1&&r[0]!==s.deptId&&r.includes(s.deptId);return short(c.name)+(cov?` [${r.length} roles]`:'')}).join(', ');
-          const open=Math.max(0,s.req-n),txt=`${s.start}-${s.end}  ${n?nm:'Unfilled'}${n&&open?`  +${open} open`:''}`;
+        for(const [s,l] of g.pl){const AS=I.AS[s.id]||[],n=AS.length,cv=covOf(s),st=statusOf(s),s0=tm(s.start),bx=X(s0),bw=Math.max(6,X(Math.min(slotEnd(s),r1))-bx),by=y+3+l*19;
+          if(cv.segs.length)cv.segs.forEach(g2=>{const k=g2.pb?'pb':g2.act<g2.req?(g2.act===0?'bad':'warn'):g2.act>g2.req?'over':'ok';Rc(X(g2.a),by,Math.max(0.5,X(g2.b)-X(g2.a)),15,ST[k][0])});else Rc(bx,by,bw,15,ST[st][0]);
+          Rc(bx,by,bw,15,null,ST[st][1],st==='bad');
+          AS.forEach(a=>abrk(a,s).forEach(b=>Rc(X(b[0]),by+11.6,Math.max(1,X(b[1])-X(b[0])),2.8,'#7c828e')));
+          const nm=AS.map(a=>{const c=I.crew[a.crewId],[x,y2]=aw(a,s),r=rolesOf(c),cov=r.length>1&&r[0]!==s.deptId&&r.includes(s.deptId);return short(c.name)+(x>s0||y2<slotEnd(s)?` ${hmS(x)}-${hmS(y2)}`:'')+(cov?` [${r.length} roles]`:'')}).join(', ');
+          const cnt=covCnt(s),txt=`${s.start}-${s.end}  ${n?nm:'Unfilled'}${n&&cnt<s.req&&cv.hasReq?`  (${cnt}/${s.req})`:''}`;
           Tx(bx+4,by+10.4,fitT(txt,bw-8,7.5),7.5,st==='bad',st==='bad'?'#b42323':'#15171c')}
         Ln(M,y+g.h,W-M,y+g.h,'#eceef3',0.4);y+=g.h}
       y+=5}
@@ -894,7 +1094,7 @@ function buildPDF(dayIds,withList){
         const cw=(W-2*M-24)/2;let colI=0,y0=y;
         for(const {c,sh} of people){if(y+12>BOT){if(colI===0){colI=1;y=y0}else{page(true);Tx(M,y+10,'Who’s on (continued)',11,true);y+=18;y0=y;colI=0}}
           const x=M+colI*(cw+24),nm=fitT(c.name,150,8.5,true);Tx(x,y+9,nm,8.5,true);
-          const rest=sh.map(s=>`${s.start}-${s.end} ${s.role} (${I.dept[s.deptId]?.name||''})`).join('; ');Tx(x+158,y+9,fitT(rest,cw-160,8),8,false,'#2a2e37');
+          const rest=sh.map(s=>`${s.start}-${s.end} ${s.role} (${I.dept[s.deptId]?.name||''})${s.brk.length?`, break ${s.brk.map(b=>hm(b[0])+'-'+hm(b[1])).join(', ')}`:''}`).join('; ');Tx(x+158,y+9,fitT(rest,cw-160,8),8,false,'#2a2e37');
           Ln(x,y+13,x+cw,y+13,'#eceef3',0.4);y+=14}}}
   }
   if(!pages.length){ops=[];pages.push(ops);Tx(M,M+20,'No days to export.',12,true)}
@@ -912,9 +1112,17 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id;
   switch(a){
     case 'day':F=id;if(SEL&&F!=='all'&&I.slot[SEL]?.dayId!==F)SEL=null;saveUI();render();break;
-    case 'slot':SEL=SEL===id?null:id;render();if(SEL&&innerWidth<=760)$('#pool').scrollIntoView({behavior:'smooth'});break;
-    case 'desel':SEL=null;render();break;
+    case 'slot':SEL=SEL===id&&!CSEL?null:id;EXP=null;CSEL=null;render();if(SEL&&innerWidth<=760)$('#pool').scrollIntoView({behavior:'smooth'});break;
+    case 'desel':SEL=null;CSEL=null;render();break;
     case 'assign':assign(SEL,id);break;
+    case 'assignw':assign(SEL,id,[+t.dataset.st,+t.dataset.en]);break;
+    case 'aedit':EXP=EXP===id?null:id;renderPool();if(EXP)setTimeout(()=>document.getElementById('ast-'+id)?.focus(),0);break;
+    case 'apre':case 'aset':case 'badd':case 'bset':case 'brm':asgEdit(a,t);break;
+    case 'breaks':breaksForm();break;
+    case 'crew':{const x=S.asg.find(q=>q.id===id);if(x){SEL=x.slotId;EXP=id;CSEL=id;render();document.getElementById('cb-'+id)?.focus({preventScroll:true});if(innerWidth<=760)$('#pool').scrollIntoView({behavior:'smooth'})}break}
+    case 'newmk':markerForm(null);break;
+    case 'mkedit':markerForm((S.markers||[]).find(m=>m.id===id));break;
+    case 'ruler':{const r=t.getBoundingClientRect(),m=Math.max(0,Math.min(1439,snap(+t.dataset.r0+(e.clientX-r.left)/r.width*+t.dataset.span)));markerForm(null,t.dataset.day,hm(m));break}
     case 'unassign':{const c=I.crew[id];commit(()=>{S.asg=S.asg.filter(x=>!(x.slotId===SEL&&x.crewId===id))});toast(`Removed ${c?.name||''}`,'',true);break}
     case 'newslot':slotForm(null,t.dataset.day,t.dataset.dept);break;
     case 'editslot':slotForm(I.slot[id]);break;
@@ -948,13 +1156,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(document.getElementById('qp')){closeQuick();render();return}if(!$('#ovl').hidden)closeModal();else if(SEL){SEL=null;render()}return}
   const tag=document.activeElement?.tagName||'',typing=/INPUT|TEXTAREA|SELECT/.test(tag),mod=(e.ctrlKey||e.metaKey)&&!e.altKey,k=(e.key||'').toLowerCase();
   if(mod&&k==='s'){e.preventDefault();flush(true);return}
-  if((e.key==='Delete'||e.key==='Backspace')&&!mod&&!typing&&!document.activeElement?.isContentEditable&&SEL&&I.slot[SEL]&&$('#ovl').hidden&&!document.getElementById('qp')){e.preventDefault();delSlot(SEL);return}
+  if(e.key==='Enter'&&e.target instanceof Element&&e.target.closest('.aed .tr')){e.preventDefault();e.target.closest('.tr').querySelector('button')?.click();return}
+  if((e.key==='Delete'||e.key==='Backspace')&&!mod&&!typing&&!document.activeElement?.isContentEditable&&SEL&&I.slot[SEL]&&$('#ovl').hidden&&!document.getElementById('qp')){e.preventDefault();const x=CSEL&&S.asg.find(q=>q.id===CSEL);if(x){const c=I.crew[x.crewId];CSEL=null;EXP=null;commit(()=>{S.asg=S.asg.filter(q=>q.id!==x.id)});toast(`Removed ${c?.name||''} from ${I.slot[x.slotId]?.role||'slot'}`,'',true)}else delSlot(SEL);return}
   if(mod&&!typing&&$('#ovl').hidden&&!document.getElementById('qp')){
     if(k==='c'&&SEL&&I.slot[SEL]&&!String(getSelection()).trim()){e.preventDefault();CLIP=snapSrc([I.slot[SEL]]);toast(`Copied ${CLIP[0].s.role}. Open a day and press Ctrl+V to paste.`);return}
     if(k==='v'&&CLIP){e.preventDefault();pasteClip();return}
   }
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey&&$('#ovl').hidden&&!/INPUT|TEXTAREA|SELECT/.test(tag)){e.preventDefault();undo();return}
-  if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('bar')){e.preventDefault();e.target.click()}
+  if((e.key==='Enter'||e.key===' ')&&(e.target.classList?.contains('bar')||e.target.classList?.contains('cbar'))){e.preventDefault();e.target.click()}
 });
 document.addEventListener('dragstart',e=>{
   const d=e.target instanceof Element&&e.target.closest('[data-drag]');if(!d)return;
